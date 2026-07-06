@@ -29,6 +29,8 @@ MCP Tools:
 - suggest_fixes, generate_skeleton, extract_methods_to_xml
 - get_effective_oop_policy
 - lint_oop_policy
+- scan_project, add_file_to_project, remove_file_from_project
+- export_st, import_st, get_st_outline
 
 MCP Resources:
 - validation-rules://, fix-capabilities://, naming-conventions://
@@ -127,12 +129,16 @@ from twincat_validator.mcp_tools_validation import register_validation_tools
 from twincat_validator.mcp_tools_fix import register_fix_tools
 from twincat_validator.mcp_tools_batch import register_batch_tools
 from twincat_validator.mcp_tools_orchestration import register_orchestration_tools
+from twincat_validator.mcp_tools_project import register_project_tools
+from twincat_validator.mcp_tools_st_view import register_st_view_tools
 
 register_resources()
 register_validation_tools()
 register_fix_tools()
 register_batch_tools()
 register_orchestration_tools()
+register_project_tools()
+register_st_view_tools()
 
 # ============================================================================
 # RE-EXPORT REGISTERED TOOL CALLABLES
@@ -164,6 +170,12 @@ verify_determinism_batch = _get_tool_fn("verify_determinism_batch")
 get_effective_oop_policy = _get_tool_fn("get_effective_oop_policy")
 lint_oop_policy = _get_tool_fn("lint_oop_policy")
 get_context_pack = _get_tool_fn("get_context_pack")
+scan_project = _get_tool_fn("scan_project")
+add_file_to_project = _get_tool_fn("add_file_to_project")
+remove_file_from_project = _get_tool_fn("remove_file_from_project")
+export_st = _get_tool_fn("export_st")
+import_st = _get_tool_fn("import_st")
+get_st_outline = _get_tool_fn("get_st_outline")
 
 
 def _get_resource_fn(uri: str):

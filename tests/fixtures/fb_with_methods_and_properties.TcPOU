@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_Widget" Id="{10000000-0000-0000-0000-000000000001}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Widget
+VAR_INPUT
+    bExecute : BOOL;
+END_VAR
+VAR
+    _value : INT;
+    _enabled : BOOL;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF bExecute THEN
+    DoWork();
+END_IF]]></ST>
+    </Implementation>
+    <Method Name="DoWork" Id="{20000000-0000-0000-0000-000000000001}">
+      <Declaration><![CDATA[METHOD DoWork : BOOL]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_value := _value + 1;
+DoWork := TRUE;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Value" Id="{30000000-0000-0000-0000-000000000001}">
+      <Declaration><![CDATA[PROPERTY Value : INT]]></Declaration>
+      <Get Name="Get" Id="{30000000-0000-0000-0000-000000000002}">
+        <Declaration><![CDATA[VAR
+END_VAR]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Value := _value;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{30000000-0000-0000-0000-000000000003}">
+        <Declaration><![CDATA[VAR
+END_VAR]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_value := Value;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="Enabled" Id="{40000000-0000-0000-0000-000000000001}">
+      <Declaration><![CDATA[PROPERTY Enabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{40000000-0000-0000-0000-000000000002}">
+        <Declaration><![CDATA[VAR
+END_VAR]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Enabled := _enabled;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+  </POU>
+</TcPlcObject>
